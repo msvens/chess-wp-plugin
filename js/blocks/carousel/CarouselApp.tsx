@@ -134,6 +134,30 @@ function alignmentMargin( a: Alignment ): {
 	}
 }
 
+// Above this many slides (slider) or pages (carousel) the dots row is replaced
+// by a "Slide n of N" counter: one dot per image does not fit a phone, and the
+// over-wide row stretched the whole post column (39 images ≈ 680px of dots).
+const MAX_DOTS = 10;
+
+// Live region for screen readers, except under autoplay, where announcing
+// every automatic advance would be noise.
+function SlideCounter( {
+	text,
+	announce,
+}: {
+	text: string;
+	announce: boolean;
+} ) {
+	return (
+		<div
+			className="rc-carousel__counter"
+			aria-live={ announce ? 'polite' : 'off' }
+		>
+			{ text }
+		</div>
+	);
+}
+
 export default function CarouselApp( { config, locale }: Props ) {
 	const currentLocale = useLocale( locale );
 	const lang = toLanguage( currentLocale );
@@ -629,7 +653,16 @@ export default function CarouselApp( { config, locale }: Props ) {
 				</>
 			) }
 
-			{ mode === 'slider' && total > 1 && (
+			{ mode === 'slider' && total > MAX_DOTS && (
+				<SlideCounter
+					text={ t.slideOf
+						.replace( '{n}', String( realIndex + 1 ) )
+						.replace( '{total}', String( total ) ) }
+					announce={ ! autoplay }
+				/>
+			) }
+
+			{ mode === 'slider' && total > 1 && total <= MAX_DOTS && (
 				<div className="rc-carousel__dots" role="tablist">
 					{ images.map( ( img, idx ) => (
 						<button
@@ -651,27 +684,43 @@ export default function CarouselApp( { config, locale }: Props ) {
 				</div>
 			) }
 
-			{ mode === 'carousel' && carouselPages > 1 && (
-				<div className="rc-carousel__dots" role="tablist">
-					{ Array.from( { length: carouselPages } ).map( ( _, p ) => (
-						<button
-							key={ p }
-							type="button"
-							className={ `rc-carousel__dot${
-								p === carouselPage
-									? ' rc-carousel__dot--active'
-									: ''
-							}` }
-							role="tab"
-							aria-selected={ p === carouselPage }
-							aria-label={ t.slideOf
-								.replace( '{n}', String( p + 1 ) )
-								.replace( '{total}', String( carouselPages ) ) }
-							onClick={ () => goToPage( p ) }
-						/>
-					) ) }
-				</div>
+			{ mode === 'carousel' && carouselPages > MAX_DOTS && (
+				<SlideCounter
+					text={ t.slideOf
+						.replace( '{n}', String( carouselPage + 1 ) )
+						.replace( '{total}', String( carouselPages ) ) }
+					announce={ ! autoplay }
+				/>
 			) }
+
+			{ mode === 'carousel' &&
+				carouselPages > 1 &&
+				carouselPages <= MAX_DOTS && (
+					<div className="rc-carousel__dots" role="tablist">
+						{ Array.from( { length: carouselPages } ).map(
+							( _, p ) => (
+								<button
+									key={ p }
+									type="button"
+									className={ `rc-carousel__dot${
+										p === carouselPage
+											? ' rc-carousel__dot--active'
+											: ''
+									}` }
+									role="tab"
+									aria-selected={ p === carouselPage }
+									aria-label={ t.slideOf
+										.replace( '{n}', String( p + 1 ) )
+										.replace(
+											'{total}',
+											String( carouselPages )
+										) }
+									onClick={ () => goToPage( p ) }
+								/>
+							)
+						) }
+					</div>
+				) }
 
 			{ allowFullscreen && (
 				<button

@@ -191,12 +191,23 @@
 	right: 0.5rem;
 }
 
-/* Dots (slider mode only) */
+/* Dots, or a counter above MAX_DOTS (CarouselApp.tsx) */
 .rc-carousel__dots {
 	display: flex;
+	/* Safety net: a row near MAX_DOTS on a narrow screen wraps instead of
+	   widening the page. */
+	flex-wrap: wrap;
 	justify-content: center;
 	gap: 0.5rem;
 	margin-top: 0.75rem;
+}
+
+.rc-carousel__counter {
+	margin-top: 0.75rem;
+	text-align: center;
+	font-size: 0.875rem;
+	color: var(--wp--preset--color--on-surface-muted, #6b7280);
+	font-variant-numeric: tabular-nums;
 }
 
 .rc-carousel__dot {
