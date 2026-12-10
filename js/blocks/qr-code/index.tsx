@@ -79,7 +79,8 @@ registerBlockType( 'rockaden/qr-code', {
 		if ( selected && attributes.caption === 'name' ) {
 			caption = selected.title.raw || selected.title.rendered;
 		} else if ( attributes.caption === 'url' ) {
-			caption = url;
+			// Same as render.php: the scheme is noise on paper.
+			caption = url.replace( /^https:\/\//i, '' );
 		}
 
 		let body;
@@ -105,10 +106,7 @@ registerBlockType( 'rockaden/qr-code', {
 				<>
 					<QrPreview url={ url } size={ attributes.size } />
 					{ caption && (
-						<figcaption
-							className="rc-qr__caption"
-							style={ { maxWidth: attributes.size } }
-						>
+						<figcaption className="rc-qr__caption">
 							{ caption }
 						</figcaption>
 					) }
