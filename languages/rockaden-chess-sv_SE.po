@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Chess Club Manager for schack.se\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/chess-wp-plugin\n"
-"POT-Creation-Date: 2026-11-23T11:01:34+00:00\n"
+"POT-Creation-Date: 2026-12-10T10:36:55+00:00\n"
 "PO-Revision-Date: 2026-05-26\n"
 "Language: sv_SE\n"
 "MIME-Version: 1.0\n"
@@ -214,7 +214,7 @@ msgid "Loading carousel…"
 msgstr "Laddar karusell…"
 
 #. translators: %s: the address the QR code points to
-#: src/Blocks/qr-code/render.php:47
+#: src/Blocks/qr-code/render.php:49
 #, php-format
 msgid "QR code: %s"
 msgstr "QR-kod: %s"
