@@ -32,7 +32,9 @@ $qr_text    = '';
 if ( 'name' === $qr_caption ) {
 	$qr_text = get_the_title( $qr_post );
 } elseif ( 'url' === $qr_caption ) {
-	$qr_text = $qr_url;
+	// The scheme is noise on paper and phones accept the address without it.
+	// Only https: an http-only address typed without its scheme may not load.
+	$qr_text = (string) preg_replace( '#^https://#i', '', $qr_url );
 }
 
 $wrapper_attributes = get_block_wrapper_attributes(
