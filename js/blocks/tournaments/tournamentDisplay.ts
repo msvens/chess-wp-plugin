@@ -68,3 +68,33 @@ export function participantCount(
 		? count
 		: null;
 }
+
+/**
+ * Which info fields the tournament's own page has, for the overview marker
+ * ("Inbjudan · Anmälan"). The overview never shows the free text itself — one
+ * long note would turn a card into a wall of text — only that it is there, so
+ * the reader knows clicking through is worth it.
+ *
+ * Finished tournaments get no marker: "Anmälan" on last year's KM reads as if
+ * you could still register.
+ *
+ * @param tournament          The tournament.
+ * @param labels              Translated labels for the two fields.
+ * @param labels.invitation   Label for the invitation field.
+ * @param labels.registration Label for the registration field.
+ * @return The marker text, or '' to render nothing.
+ */
+export function infoHint(
+	tournament: Tournament,
+	labels: { invitation: string; registration: string }
+): string {
+	if ( tournament.status === 'completed' ) {
+		return '';
+	}
+	return [
+		tournament.invitation.trim() ? labels.invitation : '',
+		tournament.registration.trim() ? labels.registration : '',
+	]
+		.filter( Boolean )
+		.join( ' · ' );
+}

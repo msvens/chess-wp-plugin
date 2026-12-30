@@ -3,7 +3,7 @@ import type { Language } from '../../shared/types';
 import { getTranslation } from '../../shared/translations';
 import { toSingleLine } from '../../shared/Description';
 import type { TournamentFields } from '../../shared/overviewFields';
-import { formatDate, participantCount } from './tournamentDisplay';
+import { formatDate, infoHint, participantCount } from './tournamentDisplay';
 
 interface Props {
 	tournament: Tournament;
@@ -27,6 +27,10 @@ export default function TournamentCard( {
 	const count = fields.showParticipantCount
 		? participantCount( tournament, ssfCount )
 		: null;
+
+	const hint = fields.showInfoHint
+		? infoHint( tournament, t.tournament )
+		: '';
 
 	const isSsfBacked = tournament.ssfGroupId > 0;
 	const dateRange = fields.showDates
@@ -89,11 +93,18 @@ export default function TournamentCard( {
 					{ d.value }
 				</p>
 			) ) }
-			{ count !== null && (
+			{ ( count !== null || hint ) && (
 				<div className="rc-tn__card-footer">
-					<span className="rc-tn__card-meta">
-						{ count } { t.training.participants.toLowerCase() }
-					</span>
+					{ count !== null && (
+						<span className="rc-tn__card-meta">
+							{ count } { t.training.participants.toLowerCase() }
+						</span>
+					) }
+					{ hint && (
+						<span className="rc-tn__card-meta rc-tn__info-hint">
+							{ hint }
+						</span>
+					) }
 				</div>
 			) }
 		</a>

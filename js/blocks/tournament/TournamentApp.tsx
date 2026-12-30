@@ -6,6 +6,7 @@ import ScheduleValue from '../../shared/ScheduleValue';
 import { useLocale } from '../../shared/useLocale';
 import { fetchClubPlayers } from '../../shared/ssf';
 import Description from '../../shared/Description';
+import LinkedText from '../../shared/LinkedText';
 import SsfResultsView from '../training-group/SsfResultsView';
 import StandingsTab from './StandingsTab';
 
@@ -14,12 +15,6 @@ interface Props {
 	clubId: string;
 	locale: string;
 	linkPlayers: boolean;
-}
-
-// The invitation field is free text — editors may paste a URL or write a note.
-// Only link it when it is unambiguously a web address.
-function isUrl( value: string ): boolean {
-	return /^https?:\/\/\S+$/i.test( value.trim() );
 }
 
 export default function TournamentApp( {
@@ -136,25 +131,24 @@ export default function TournamentApp( {
 					{ tournament.registration && (
 						<div className="rc-td__info-item">
 							<dt>{ t.tournament.registration }</dt>
-							<dd>{ tournament.registration }</dd>
+							<dd>
+								<LinkedText
+									text={ tournament.registration }
+									linkLabel={ t.tournament.registrationLink }
+									className="rc-td__info-link"
+								/>
+							</dd>
 						</div>
 					) }
 					{ tournament.invitation && (
 						<div className="rc-td__info-item">
 							<dt>{ t.tournament.invitation }</dt>
 							<dd>
-								{ isUrl( tournament.invitation ) ? (
-									<a
-										href={ tournament.invitation }
-										target="_blank"
-										rel="noopener noreferrer"
-										className="rc-td__info-link"
-									>
-										{ t.tournament.invitationLink } ↗
-									</a>
-								) : (
-									tournament.invitation
-								) }
+								<LinkedText
+									text={ tournament.invitation }
+									linkLabel={ t.tournament.invitationLink }
+									className="rc-td__info-link"
+								/>
 							</dd>
 						</div>
 					) }

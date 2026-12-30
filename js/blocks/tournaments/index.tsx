@@ -31,6 +31,7 @@ const FIELD_ORDER: Array< [ keyof TournamentFields, () => string ] > = [
 	[ 'showCategory', () => t.tournament.category ],
 	[ 'showSsfBadge', () => 'SSF' ],
 	[ 'showParticipantCount', () => t.training.participantCount ],
+	[ 'showInfoHint', () => t.tournament.infoHint ],
 ];
 
 registerBlockType( 'rockaden/tournaments', {

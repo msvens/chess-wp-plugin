@@ -158,9 +158,11 @@ export interface Translations {
 		externalLink: string;
 		descriptionHint: string;
 		registration: string;
+		registrationLink: string;
+		infoHint: string;
 		contact: string;
 		invitation: string;
-		invitationHint: string;
+		linkOrNoteHint: string;
 		invitationLink: string;
 		addToCalendar: string;
 		addToCalendarHint: string;
@@ -572,9 +574,11 @@ const translations: Translations = {
 			'rockaden-chess'
 		),
 		registration: __( 'Registration', 'rockaden-chess' ),
+		registrationLink: __( 'Register here', 'rockaden-chess' ),
+		infoHint: __( 'Invitation / registration available', 'rockaden-chess' ),
 		contact: __( 'Contact', 'rockaden-chess' ),
 		invitation: __( 'Invitation', 'rockaden-chess' ),
-		invitationHint: __(
+		linkOrNoteHint: __(
 			'A link or a short note. Web addresses are shown as a link.',
 			'rockaden-chess'
 		),
