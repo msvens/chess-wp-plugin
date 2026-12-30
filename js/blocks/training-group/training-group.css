@@ -94,8 +94,10 @@ html.dark .rc-td {
 	content: ":";
 }
 
+/* A pasted form URL is one long unbroken word; let it wrap on a phone. */
 .rc-td__info dd {
 	margin: 0;
+	overflow-wrap: anywhere;
 }
 
 /*

@@ -27,6 +27,7 @@ $rc_fields = [
 	'showLocation'         => (bool) ( $attributes['showLocation'] ?? false ),
 	'showTimeControl'      => (bool) ( $attributes['showTimeControl'] ?? false ),
 	'showParticipantCount' => (bool) ( $attributes['showParticipantCount'] ?? true ),
+	'showInfoHint'         => (bool) ( $attributes['showInfoHint'] ?? true ),
 ];
 
 $wrapper_attributes = get_block_wrapper_attributes(

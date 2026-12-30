@@ -5,6 +5,8 @@
  * offer: participant names, and a tournament's invitation / registration /
  * schedule text, would each turn one card into a wall of text and defeat the
  * component. Those are not toggleable at all rather than off by default.
+ * showInfoHint only says that a tournament's page *has* an invitation or
+ * registration ("Inbjudan · Anmälan"), never their text.
  *
  * showParticipantCount can only ever *subtract*. Whether participants are public
  * is the owner's decision on the group or tournament itself
@@ -16,7 +18,8 @@
  * on the item's own detail page, which these blocks do not render.
  *
  * Defaults reproduce what the cards rendered before these toggles existed, so
- * blocks already placed on a page are unchanged. Keys match the block.json
+ * blocks already placed on a page are unchanged — except showInfoHint, on by
+ * default on purpose: it is a few words in the footer, and it is the point. Keys match the block.json
  * attribute names exactly — one vocabulary end to end, so there is no mapping
  * between PHP and the client that could drift.
  */
@@ -41,6 +44,7 @@ export interface TournamentFields {
 	showLocation: boolean;
 	showTimeControl: boolean;
 	showParticipantCount: boolean;
+	showInfoHint: boolean;
 }
 
 export const TRAINING_GROUP_FIELD_DEFAULTS: TrainingGroupFields = {
@@ -63,6 +67,7 @@ export const TOURNAMENT_FIELD_DEFAULTS: TournamentFields = {
 	showLocation: false,
 	showTimeControl: false,
 	showParticipantCount: true,
+	showInfoHint: true,
 };
 
 /**

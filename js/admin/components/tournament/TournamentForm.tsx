@@ -517,6 +517,7 @@ export function TournamentForm( {
 					label={ t.tournament.registration }
 					value={ registration }
 					onChange={ setRegistration }
+					help={ t.tournament.linkOrNoteHint }
 				/>
 				<TextControl
 					label={ t.tournament.contact }
@@ -527,7 +528,7 @@ export function TournamentForm( {
 					label={ t.tournament.invitation }
 					value={ invitation }
 					onChange={ setInvitation }
-					help={ t.tournament.invitationHint }
+					help={ t.tournament.linkOrNoteHint }
 				/>
 				{ ! isSsfBacked && (
 					<TextControl

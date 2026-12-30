@@ -48,6 +48,10 @@
     "showParticipantCount": {
       "type": "boolean",
       "default": true
+    },
+    "showInfoHint": {
+      "type": "boolean",
+      "default": true
     }
   },
   "supports": {
